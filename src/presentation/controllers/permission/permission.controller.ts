@@ -1,5 +1,5 @@
 import { Body, Controller, Post } from '@nestjs/common';
-import { ApiConflictResponse, ApiCreatedResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBadRequestResponse, ApiConflictResponse, ApiCreatedResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { PermissionApplication } from 'application/applications/permission.application';
 import { BaseController } from 'presentation/controllers/base.controller';
 import { Auth } from 'presentation/decorators/auth.decorator';
@@ -33,6 +33,7 @@ export class PermissionController extends BaseController {
   })
   @ApiCreatedResponse({ type: PermissionDto })
   @ApiConflictResponse({ description: 'Permissão já cadastrada.' })
+  @ApiBadRequestResponse({ description: 'Nome da permissão inválido.' })
   async create(@Body() body: CreatePermissionRequestBodyDTO): Promise<PermissionDto> {
     const { name, description } = this.isValid({ ...body }, this.createSchema);
 

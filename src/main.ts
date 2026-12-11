@@ -12,9 +12,17 @@ async function bootstrap() {
     origin: true,
   });
 
-  const config = new DocumentBuilder().setTitle('Calcula Juros').setDescription('').setVersion('1.0').addBearerAuth().build();
+  const config = new DocumentBuilder()
+    .setTitle('Calcula Juros')
+    .setDescription('')
+    .setVersion('1.0')
+    .addBearerAuth()
+    .addGlobalParameters()
+    .build();
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('documentation', app, document);
+  SwaggerModule.setup('documentation', app, document, {
+    swaggerOptions: { persistAuthorization: true },
+  });
 
   app.enableShutdownHooks();
 

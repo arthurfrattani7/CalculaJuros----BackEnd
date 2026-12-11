@@ -1,9 +1,11 @@
 import { Body, Controller, Post, UseGuards } from "@nestjs/common";
 import {
+  ApiBadRequestResponse,
   ApiConflictResponse,
   ApiCreatedResponse,
   ApiOperation,
   ApiTags,
+  ApiTooManyRequestsResponse,
 } from "@nestjs/swagger";
 import { Throttle, ThrottlerGuard } from "@nestjs/throttler";
 import { UserApplication } from "application/applications/user.application";
@@ -29,6 +31,10 @@ export class UserController extends BaseController {
   })
   @ApiCreatedResponse({ type: RegisteredUserDto })
   @ApiConflictResponse({ description: "E-mail já cadastrado." })
+  @ApiBadRequestResponse({ description: "Nome, e-mail ou senha inválidos." })
+  @ApiTooManyRequestsResponse({
+    description: "Mais de 5 cadastros em 5 minutos pelo mesmo IP.",
+  })
   async register(
     @Body() body: RegisterUserRequestBodyDTO,
   ): Promise<RegisteredUserDto> {

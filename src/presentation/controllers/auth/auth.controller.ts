@@ -1,5 +1,5 @@
 import { Body, Controller, HttpCode, Post, UseGuards } from '@nestjs/common';
-import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBadRequestResponse, ApiOkResponse, ApiOperation, ApiTags, ApiTooManyRequestsResponse, ApiUnauthorizedResponse } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { AuthApplication } from 'application/applications/auth.application';
 import { BaseController } from 'presentation/controllers/base.controller';
@@ -24,6 +24,9 @@ export class AuthController extends BaseController {
     description: 'Devolve o token de sessão de um usuário ativo. Limitado a 5 tentativas a cada 5 minutos por e-mail.',
   })
   @ApiOkResponse({ type: LoginResponseDto })
+  @ApiBadRequestResponse({ description: 'E-mail ou senha ausentes ou inválidos.' })
+  @ApiUnauthorizedResponse({ description: 'E-mail e/ou senha incorreto(s), ou usuário desativado.' })
+  @ApiTooManyRequestsResponse({ description: 'Mais de 5 tentativas em 5 minutos para o mesmo e-mail.' })
   async login(@Body() body: LoginRequestBodyDTO): Promise<LoginResponseDto> {
     const { email, password } = this.isValid({ ...body }, this.loginSchema);
 

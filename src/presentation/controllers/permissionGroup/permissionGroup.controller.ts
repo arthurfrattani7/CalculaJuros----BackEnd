@@ -1,10 +1,12 @@
 import { Body, Controller, HttpCode, Param, Post } from "@nestjs/common";
 import {
+  ApiBadRequestResponse,
   ApiConflictResponse,
   ApiCreatedResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
+  ApiParam,
   ApiTags,
 } from "@nestjs/swagger";
 import { PermissionGroupApplication } from "application/applications/permissionGroup.application";
@@ -35,6 +37,9 @@ export class PermissionGroupController extends BaseController {
   })
   @ApiCreatedResponse({ type: PermissionGroupDto })
   @ApiConflictResponse({ description: "Grupo já cadastrado." })
+  @ApiBadRequestResponse({
+    description: "Dados inválidos ou permissão inexistente.",
+  })
   async create(
     @Body() body: CreatePermissionGroupRequestBodyDTO,
   ): Promise<PermissionGroupDto> {
@@ -59,7 +64,11 @@ export class PermissionGroupController extends BaseController {
       "Exige a permissão user.manage. Permissões que o grupo já tem são ignoradas.",
   })
   @ApiOkResponse({ type: PermissionGroupDto })
+  @ApiParam({ name: "id", description: "ID do grupo de permissão." })
   @ApiNotFoundResponse({ description: "Grupo não encontrado." })
+  @ApiBadRequestResponse({
+    description: "ID inválido, lista vazia ou permissão inexistente.",
+  })
   async addPermissions(
     @Param("id") id: string,
     @Body() body: AddPermissionsRequestBodyDTO,
