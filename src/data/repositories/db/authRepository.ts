@@ -22,7 +22,9 @@ export class AuthRepository {
   async getPermissionsByUserId(userId: string): Promise<string[]> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
-      select: { group: { select: { permissions: { select: { name: true } } } } },
+      select: {
+        group: { select: { permissions: { select: { name: true } } } },
+      },
     });
     return user?.group.permissions.map((permission) => permission.name) ?? [];
   }

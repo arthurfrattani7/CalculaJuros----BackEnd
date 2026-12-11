@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { AuditAction } from '../../domain/enums/AuditAction';
-import { LogLevel } from '../../domain/enums/LogLevel';
-import { BaseModel } from './baseModel';
+import { z } from "zod";
+import { AuditAction } from "../../domain/enums/AuditAction";
+import { LogLevel } from "../../domain/enums/LogLevel";
+import { BaseModel } from "./baseModel";
 
 const shape = {
   level: z.nativeEnum(LogLevel).nullish(),
@@ -34,7 +34,7 @@ export class AuditLogModel extends BaseModel {
   public readonly userId?: string | null;
   public readonly createdAt?: Date;
 
-  constructor(props: Omit<AuditLogModel, 'id'>, id?: string) {
+  constructor(props: Omit<AuditLogModel, "id">, id?: string) {
     super(props, shape, id);
   }
 }

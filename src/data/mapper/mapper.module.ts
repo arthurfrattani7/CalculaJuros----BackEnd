@@ -1,5 +1,5 @@
-import { Global, Module } from '@nestjs/common';
-import { MapperRepository } from './mapper';
+import { Global, Module } from "@nestjs/common";
+import { MapperRepository } from "./mapper";
 
 @Global()
 @Module({

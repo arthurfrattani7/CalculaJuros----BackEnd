@@ -27,7 +27,9 @@ export class PermissionRepository {
     return this.mapper.permissionToModel(permission);
   }
 
-  async createPermission(permission: PermissionModel): Promise<PermissionModel> {
+  async createPermission(
+    permission: PermissionModel,
+  ): Promise<PermissionModel> {
     const createdPermission = await this.prisma.permission.create({
       data: {
         name: permission.name,

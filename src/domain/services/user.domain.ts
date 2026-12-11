@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
-import { UserModel } from 'data/entity/userModel';
-import { PermissionGroupRepository } from 'data/repositories/db/permissionGroupRepository';
-import { UserRepository } from 'data/repositories/db/userRepository';
+import { Injectable } from "@nestjs/common";
+import { UserModel } from "data/entity/userModel";
+import { PermissionGroupRepository } from "data/repositories/db/permissionGroupRepository";
+import { UserRepository } from "data/repositories/db/userRepository";
 
 @Injectable()
 export class UserDomain {

@@ -1,5 +1,5 @@
-import { PermissionModel } from 'data/entity/permissionModel';
-import { PermissionDto } from 'presentation/response/models/permission/permission.dto';
+import { PermissionModel } from "data/entity/permissionModel";
+import { PermissionDto } from "presentation/response/models/permission/permission.dto";
 
 export function mapPermissionToDto(entity: PermissionModel): PermissionDto {
   return {

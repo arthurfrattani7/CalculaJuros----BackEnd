@@ -27,7 +27,9 @@ export class ContractRepository {
     return this.mapper.contractToModel(contract);
   }
 
-  async getContractListByCustomerId(customerId: string): Promise<ContractModel[]> {
+  async getContractListByCustomerId(
+    customerId: string,
+  ): Promise<ContractModel[]> {
     const contracts = await this.prisma.contract.findMany({
       where: { customerId },
       select: SelectContractQuery,
@@ -83,7 +85,10 @@ export class ContractRepository {
     return this.mapper.contractToModel(updatedContract);
   }
 
-  async changeContractStatus(id: string, status: ContractStatus): Promise<ContractModel> {
+  async changeContractStatus(
+    id: string,
+    status: ContractStatus,
+  ): Promise<ContractModel> {
     const updatedContract = await this.prisma.contract.update({
       where: { id },
       data: {

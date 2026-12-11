@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from "@nestjs/swagger";
 
 export class LoggedUserDto {
   @ApiProperty()
@@ -10,15 +10,18 @@ export class LoggedUserDto {
   @ApiProperty()
   email: string;
 
-  @ApiProperty({ description: 'Nome do grupo de permissão.' })
+  @ApiProperty({ description: "Nome do grupo de permissão." })
   group: string;
 
-  @ApiProperty({ type: [String], description: 'Permissões do grupo (ex.: user.manage).' })
+  @ApiProperty({
+    type: [String],
+    description: "Permissões do grupo (ex.: user.manage).",
+  })
   permissions: string[];
 }
 
 export class LoginResponseDto {
-  @ApiProperty({ description: 'Token de sessão (Bearer).' })
+  @ApiProperty({ description: "Token de sessão (Bearer)." })
   token: string;
 
   @ApiProperty({ type: LoggedUserDto })

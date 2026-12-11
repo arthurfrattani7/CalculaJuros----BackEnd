@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { BaseModel } from './baseModel';
+import { z } from "zod";
+import { BaseModel } from "./baseModel";
 
 const shape = {
   name: z.string().min(1),
@@ -20,7 +20,7 @@ export class UserModel extends BaseModel {
   public readonly createdAt?: Date;
   public readonly updatedAt?: Date;
 
-  constructor(props: Omit<UserModel, 'id'>, id?: string) {
+  constructor(props: Omit<UserModel, "id">, id?: string) {
     super(props, shape, id);
   }
 }

@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { BaseModel } from './baseModel';
+import { z } from "zod";
+import { BaseModel } from "./baseModel";
 
 const shape = {
   name: z.string().min(1),
@@ -18,7 +18,7 @@ export class PermissionGroupModel extends BaseModel {
   public readonly createdAt?: Date;
   public readonly updatedAt?: Date;
 
-  constructor(props: Omit<PermissionGroupModel, 'id'>, id?: string) {
+  constructor(props: Omit<PermissionGroupModel, "id">, id?: string) {
     super(props, shape, id);
   }
 }

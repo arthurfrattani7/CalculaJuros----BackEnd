@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
-import { PermissionGroupModel } from 'data/entity/permissionGroupModel';
-import { PermissionGroupRepository } from 'data/repositories/db/permissionGroupRepository';
-import { PermissionRepository } from 'data/repositories/db/permissionRepository';
+import { Injectable } from "@nestjs/common";
+import { PermissionGroupModel } from "data/entity/permissionGroupModel";
+import { PermissionGroupRepository } from "data/repositories/db/permissionGroupRepository";
+import { PermissionRepository } from "data/repositories/db/permissionRepository";
 
 @Injectable()
 export class PermissionGroupDomain {
@@ -22,11 +22,16 @@ export class PermissionGroupDomain {
     return await this.permissionRepository.getExistingNames(names);
   }
 
-  async createGroup(group: PermissionGroupModel): Promise<PermissionGroupModel> {
+  async createGroup(
+    group: PermissionGroupModel,
+  ): Promise<PermissionGroupModel> {
     return await this.permissionGroupRepository.createGroup(group);
   }
 
-  async addPermissions(id: string, permissions: string[]): Promise<PermissionGroupModel> {
+  async addPermissions(
+    id: string,
+    permissions: string[],
+  ): Promise<PermissionGroupModel> {
     return await this.permissionGroupRepository.addPermissions(id, permissions);
   }
 }

@@ -35,7 +35,9 @@ export class PermissionGroupRepository {
     return this.mapper.permissionGroupToModel(group);
   }
 
-  async createGroup(group: PermissionGroupModel): Promise<PermissionGroupModel> {
+  async createGroup(
+    group: PermissionGroupModel,
+  ): Promise<PermissionGroupModel> {
     const createdGroup = await this.prisma.permissionGroup.create({
       data: {
         name: group.name,
@@ -50,7 +52,10 @@ export class PermissionGroupRepository {
     return this.mapper.permissionGroupToModel(createdGroup);
   }
 
-  async addPermissions(id: string, permissions: string[]): Promise<PermissionGroupModel> {
+  async addPermissions(
+    id: string,
+    permissions: string[],
+  ): Promise<PermissionGroupModel> {
     const updatedGroup = await this.prisma.permissionGroup.update({
       where: { id },
       data: {

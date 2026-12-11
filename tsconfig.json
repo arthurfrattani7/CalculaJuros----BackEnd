@@ -10,42 +10,20 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "useDefineForClassFields": false,
     "strictPropertyInitialization": false,
     "paths": {
-      "crossCutting/*": [
-        "./src/crossCutting/*"
-      ],
-      "data/*": [
-        "./src/data/*"
-      ],
-      "domain/*": [
-        "./src/domain/*"
-      ],
-      "application/*": [
-        "./src/application/*"
-      ],
-      "presentation/*": [
-        "./src/presentation/*"
-      ],
-      "validate/*": [
-        "./src/validate/*"
-      ]
+      "crossCutting/*": ["./src/crossCutting/*"],
+      "data/*": ["./src/data/*"],
+      "domain/*": ["./src/domain/*"],
+      "application/*": ["./src/application/*"],
+      "presentation/*": ["./src/presentation/*"],
+      "validate/*": ["./src/validate/*"]
     },
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true
   },
-  "include": [
-    "src/**/*",
-    "prisma.config.ts",
-    "prisma/seed.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist",
-    "generated"
-  ]
+  "include": ["src/**/*", "prisma.config.ts", "prisma/seed.ts"],
+  "exclude": ["node_modules", "dist", "generated"]
 }

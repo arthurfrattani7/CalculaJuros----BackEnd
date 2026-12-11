@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
-import { PermissionModel } from 'data/entity/permissionModel';
-import { PermissionRepository } from 'data/repositories/db/permissionRepository';
+import { Injectable } from "@nestjs/common";
+import { PermissionModel } from "data/entity/permissionModel";
+import { PermissionRepository } from "data/repositories/db/permissionRepository";
 
 @Injectable()
 export class PermissionDomain {
@@ -10,7 +10,9 @@ export class PermissionDomain {
     return await this.permissionRepository.getPermissionByName(name);
   }
 
-  async createPermission(permission: PermissionModel): Promise<PermissionModel> {
+  async createPermission(
+    permission: PermissionModel,
+  ): Promise<PermissionModel> {
     return await this.permissionRepository.createPermission(permission);
   }
 }

@@ -74,7 +74,10 @@ export class PermissionGroupController extends BaseController {
     @Body() body: AddPermissionsRequestBodyDTO,
   ): Promise<PermissionGroupDto> {
     const params = this.isValid({ id }, this.idSchema);
-    const { permissions } = this.isValid({ ...body }, this.addPermissionsSchema);
+    const { permissions } = this.isValid(
+      { ...body },
+      this.addPermissionsSchema,
+    );
 
     return await this.permissionGroupApplication.addPermissions(
       params.id,

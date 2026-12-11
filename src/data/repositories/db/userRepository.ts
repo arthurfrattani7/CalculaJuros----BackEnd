@@ -27,7 +27,7 @@ export class UserRepository {
   async getUserByEmail(email: string): Promise<UserModel | null> {
     const user = await this.prisma.user.findUnique({
       where: { email },
-        select: SelectUserQuery,
+      select: SelectUserQuery,
     });
     return this.mapper.userToModel(user);
   }

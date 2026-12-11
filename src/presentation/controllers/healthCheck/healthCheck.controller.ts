@@ -1,10 +1,14 @@
-import { Controller, Get } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
-import { HealthCheckService, HealthCheck, PrismaHealthIndicator } from '@nestjs/terminus';
-import { PrismaService } from 'data/providers/db/prismaService';
+import { Controller, Get } from "@nestjs/common";
+import { ApiTags } from "@nestjs/swagger";
+import {
+  HealthCheckService,
+  HealthCheck,
+  PrismaHealthIndicator,
+} from "@nestjs/terminus";
+import { PrismaService } from "data/providers/db/prismaService";
 
-@ApiTags('Health Check')
-@Controller('health')
+@ApiTags("Health Check")
+@Controller("health")
 export class HealthCheckController {
   constructor(
     private health: HealthCheckService,
@@ -12,20 +16,24 @@ export class HealthCheckController {
     private db: PrismaService,
   ) {}
 
-  @Get('live')
+  @Get("live")
   live() {
-    return { status: 'ok' };
+    return { status: "ok" };
   }
 
-  @Get('ready')
+  @Get("ready")
   @HealthCheck()
   ready() {
-    return this.health.check([() => this.prisma.pingCheck('database', this.db, { timeout: 3000 })]);
+    return this.health.check([
+      () => this.prisma.pingCheck("database", this.db, { timeout: 3000 }),
+    ]);
   }
 
   @Get()
   @HealthCheck()
   check() {
-    return this.health.check([() => this.prisma.pingCheck('database', this.db)]);
+    return this.health.check([
+      () => this.prisma.pingCheck("database", this.db),
+    ]);
   }
 }
