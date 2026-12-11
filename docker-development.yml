@@ -1,0 +1,22 @@
+services:
+  redis:
+    image: redis:alpine
+    container_name: marcelo-redis
+    command: redis-server --requirepass Redis2019!
+    ports:
+      - '48391:6379'
+  mysql:
+    image: mysql:8.0.44
+    container_name: marcelo-mysql
+    ports:
+      - '47213:3306'
+    command: --lower_case_table_names=1
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_USER: dbuser
+      MYSQL_PASSWORD: userpass
+      MYSQL_DATABASE: projeto_marcelo
+    volumes:
+      - mysql-data:/var/lib/mysql
+volumes:
+  mysql-data:

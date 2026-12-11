@@ -1,0 +1,85 @@
+import { Injectable } from "@nestjs/common";
+import { AuditLogModel } from "data/entity/auditLogModel";
+import { ContractModel } from "data/entity/contractModel";
+import { CustomerModel } from "data/entity/customerModel";
+import { UserModel } from "data/entity/userModel";
+import { SelectAuditLog } from "data/repositories/db/queries/select/selectAuditLogQuery";
+import { SelectContract } from "data/repositories/db/queries/select/selectContractQuery";
+import { SelectCustomer } from "data/repositories/db/queries/select/selectCustomerQuery";
+import { SelectUser } from "data/repositories/db/queries/select/selectUserQuery";
+
+@Injectable()
+export class MapperRepository {
+
+    auditLogToModel(auditLog: SelectAuditLog): AuditLogModel;
+    auditLogToModel(auditLog: SelectAuditLog | null): AuditLogModel | null;
+    auditLogToModel(auditLog: SelectAuditLog | null): AuditLogModel | null {
+        if (!auditLog) return null;
+        return new AuditLogModel({
+            level: auditLog.level,
+            source: auditLog.source,
+            action: auditLog.action,
+            message: auditLog.message,
+            entity: auditLog.entity,
+            entityId: auditLog.entityId,
+            oldData: auditLog.oldData,
+            newData: auditLog.newData,
+            metadata: auditLog.metadata,
+            ipAddress: auditLog.ipAddress,
+            userAgent: auditLog.userAgent,
+            userId: auditLog.userId,
+            createdAt: auditLog.createdAt,
+        }, auditLog.id);
+    }
+
+    contractToModel(contract: SelectContract): ContractModel;
+    contractToModel(contract: SelectContract | null): ContractModel | null;
+    contractToModel(contract: SelectContract | null): ContractModel | null {
+        if (!contract) return null;
+        return new ContractModel({
+            userId: contract.userId,
+            customerId: contract.customerId,
+            principalAmount: contract.principalAmount,
+            interestRate: contract.interestRate,
+            ratePeriod: contract.ratePeriod,
+            interestType: contract.interestType,
+            termMonths: contract.termMonths,
+            interestAmount: contract.interestAmount,
+            totalAmount: contract.totalAmount,
+            startDate: contract.startDate,
+            status: contract.status,
+            notes: contract.notes,
+            createdAt: contract.createdAt,
+            updatedAt: contract.updatedAt,
+        }, contract.id);
+    }
+
+    customerToModel(customer: SelectCustomer): CustomerModel;
+    customerToModel(customer: SelectCustomer | null): CustomerModel | null;
+    customerToModel(customer: SelectCustomer | null): CustomerModel | null {
+        if (!customer) return null;
+        return new CustomerModel({
+            name: customer.name,
+            email: customer.email,
+            phone: customer.phone,
+            isActive: customer.isActive,
+            userId: customer.userId,
+            createdAt: customer.createdAt,
+            updatedAt: customer.updatedAt,
+        }, customer.id);
+    }
+
+    userToModel(user: SelectUser): UserModel;
+    userToModel(user: SelectUser | null): UserModel | null;
+    userToModel(user: SelectUser | null): UserModel | null {
+        if (!user) return null;
+        return new UserModel({
+            name: user.name,
+            email: user.email,
+            password: user.password,
+            isActive: user.isActive,
+            createdAt: user.createdAt,
+            updatedAt: user.updatedAt,
+        }, user.id);
+    }
+}

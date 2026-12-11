@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "outDir": "dist",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": [
+      "node"
+    ],
+    "useDefineForClassFields": false,
+    "strictPropertyInitialization": false,
+    "paths": {
+      "crossCutting/*": [
+        "./src/crossCutting/*"
+      ],
+      "data/*": [
+        "./src/data/*"
+      ],
+      "domain/*": [
+        "./src/domain/*"
+      ],
+      "application/*": [
+        "./src/application/*"
+      ]
+    },
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "include": [
+    "src/**/*",
+    "prisma.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "generated"
+  ]
+}
