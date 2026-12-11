@@ -1,9 +1,9 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from "@nestjs/swagger";
 
 export class LoginRequestBodyDTO {
-  @ApiProperty()
+  @ApiProperty({ example: "usuario@exemplo.com" })
   email: string;
 
-  @ApiProperty()
+  @ApiProperty({ example: "senha1234" })
   password: string;
 }

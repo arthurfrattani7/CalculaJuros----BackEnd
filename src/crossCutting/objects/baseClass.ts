@@ -1,4 +1,4 @@
-import { ZodType } from 'zod';
+import { ZodType } from "zod";
 
 export class BaseClass<T = unknown> {
   constructor(props: T, schema: ZodType) {
@@ -6,8 +6,8 @@ export class BaseClass<T = unknown> {
 
     if (!result.success) {
       const details = result.error.issues
-        .map((issue) => `${issue.path.join('.') || '(raiz)'}: ${issue.message}`)
-        .join('; ');
+        .map((issue) => `${issue.path.join(".") || "(raiz)"}: ${issue.message}`)
+        .join("; ");
       throw new Error(`${this.constructor.name} inválido: ${details}`);
     }
 

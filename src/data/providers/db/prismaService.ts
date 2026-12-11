@@ -1,8 +1,8 @@
-import 'dotenv/config';
-import { Injectable, OnModuleDestroy } from '@nestjs/common';
-import { PrismaMariaDb } from '@prisma/adapter-mariadb';
-import { env } from 'process';
-import { PrismaClient } from '../../../../generated/prisma/client';
+import "dotenv/config";
+import { Injectable, OnModuleDestroy } from "@nestjs/common";
+import { PrismaMariaDb } from "@prisma/adapter-mariadb";
+import { env } from "process";
+import { PrismaClient } from "../../../../generated/prisma/client";
 
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleDestroy {

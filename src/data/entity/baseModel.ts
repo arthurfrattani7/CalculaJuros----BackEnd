@@ -1,6 +1,6 @@
-import { BaseClass } from 'crossCutting/objects/baseClass';
-import { v4 } from 'uuid';
-import { z, ZodRawShape } from 'zod';
+import { BaseClass } from "crossCutting/objects/baseClass";
+import { v4 } from "uuid";
+import { z, ZodRawShape } from "zod";
 
 const schema = z.object({
   id: z.string().uuid(),

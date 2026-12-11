@@ -37,7 +37,10 @@ export class AuditLogRepository {
     return auditLogs.map((auditLog) => this.mapper.auditLogToModel(auditLog));
   }
 
-  async getAuditLogListByEntity(entity: string, entityId?: string): Promise<AuditLogModel[]> {
+  async getAuditLogListByEntity(
+    entity: string,
+    entityId?: string,
+  ): Promise<AuditLogModel[]> {
     const auditLogs = await this.prisma.auditLog.findMany({
       where: { entity, ...(entityId ? { entityId } : {}) },
       select: SelectAuditLogQuery,
@@ -67,7 +70,9 @@ export class AuditLogRepository {
     return this.mapper.auditLogToModel(createdAuditLog);
   }
 
-  private toJson(value: unknown): Prisma.InputJsonValue | typeof Prisma.DbNull | undefined {
+  private toJson(
+    value: unknown,
+  ): Prisma.InputJsonValue | typeof Prisma.DbNull | undefined {
     if (value === undefined) return undefined;
     if (value === null) return Prisma.DbNull;
     return value as Prisma.InputJsonValue;

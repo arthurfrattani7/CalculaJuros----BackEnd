@@ -1,7 +1,7 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { AuthDomain } from 'domain/services/auth.domain';
-import { LoginResponseDto } from 'presentation/response/models/auth/login.dto';
+import { Injectable, UnauthorizedException } from "@nestjs/common";
+import { JwtService } from "@nestjs/jwt";
+import { AuthDomain } from "domain/services/auth.domain";
+import { LoginResponseDto } from "presentation/response/models/auth/login.dto";
 
 @Injectable()
 export class AuthApplication {
@@ -13,10 +13,15 @@ export class AuthApplication {
   async login(email: string, password: string): Promise<LoginResponseDto> {
     const credentials = await this.authDomain.getCredentialsByEmail(email);
 
-    const isPasswordCorrect = await this.authDomain.isPasswordCorrect(password, credentials);
+    const isPasswordCorrect = await this.authDomain.isPasswordCorrect(
+      password,
+      credentials,
+    );
 
-    if (!credentials || !isPasswordCorrect) throw new UnauthorizedException('E-mail e/ou senha incorreto(s)');
-    if (!credentials.user.isActive) throw new UnauthorizedException('Usuário desativado');
+    if (!credentials || !isPasswordCorrect)
+      throw new UnauthorizedException("E-mail e/ou senha incorreto(s)");
+    if (!credentials.user.isActive)
+      throw new UnauthorizedException("Usuário desativado");
 
     return {
       token: this.jwtService.sign({ id: credentials.user.id }),

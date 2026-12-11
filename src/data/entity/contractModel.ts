@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { ContractStatus } from '../../domain/enums/ContractStatus';
-import { InterestType } from '../../domain/enums/InterestType';
-import { RatePeriod } from '../../domain/enums/RatePeriod';
-import { BaseModel } from './baseModel';
+import { z } from "zod";
+import { ContractStatus } from "../../domain/enums/ContractStatus";
+import { InterestType } from "../../domain/enums/InterestType";
+import { RatePeriod } from "../../domain/enums/RatePeriod";
+import { BaseModel } from "./baseModel";
 
 const shape = {
   userId: z.string().uuid(),
@@ -37,7 +37,7 @@ export class ContractModel extends BaseModel {
   public readonly createdAt?: Date;
   public readonly updatedAt?: Date;
 
-  constructor(props: Omit<ContractModel, 'id'>, id?: string) {
+  constructor(props: Omit<ContractModel, "id">, id?: string) {
     super(props, shape, id);
   }
 }

@@ -1,7 +1,18 @@
-import { UseGuards, applyDecorators } from '@nestjs/common';
-import { AuthGuard } from '@nestjs/passport';
-import { ApiBearerAuth, ApiUnauthorizedResponse } from '@nestjs/swagger';
+import { SetMetadata, UseGuards, applyDecorators } from "@nestjs/common";
+import { AuthGuard } from "@nestjs/passport";
+import {
+  ApiBearerAuth,
+  ApiForbiddenResponse,
+  ApiUnauthorizedResponse,
+} from "@nestjs/swagger";
+import { PermissionsGuard } from "presentation/guards/permissions.guard";
 
-export function Auth() {
-  return applyDecorators(UseGuards(AuthGuard()), ApiBearerAuth(), ApiUnauthorizedResponse({ description: 'Unauthorized' }));
+export function Auth(...permissions: string[]) {
+  return applyDecorators(
+    SetMetadata("permissions", permissions),
+    UseGuards(AuthGuard(), PermissionsGuard),
+    ApiBearerAuth(),
+    ApiUnauthorizedResponse({ description: "Unauthorized" }),
+    ApiForbiddenResponse({ description: "Sem a permissão necessária" }),
+  );
 }
