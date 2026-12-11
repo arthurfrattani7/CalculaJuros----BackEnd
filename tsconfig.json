@@ -26,6 +26,12 @@
       ],
       "application/*": [
         "./src/application/*"
+      ],
+      "presentation/*": [
+        "./src/presentation/*"
+      ],
+      "validate/*": [
+        "./src/validate/*"
       ]
     },
     "experimentalDecorators": true,

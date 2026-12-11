@@ -67,7 +67,6 @@ export class AuditLogRepository {
     return this.mapper.auditLogToModel(createdAuditLog);
   }
 
-  // Campos Json do Prisma não aceitam null direto: null vira NULL do banco.
   private toJson(value: unknown): Prisma.InputJsonValue | typeof Prisma.DbNull | undefined {
     if (value === undefined) return undefined;
     if (value === null) return Prisma.DbNull;
