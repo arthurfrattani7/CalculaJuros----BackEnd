@@ -17,9 +17,7 @@ import { SelectPermission } from "data/repositories/db/queries/select/selectPerm
 @Injectable()
 export class MapperRepository {
 
-    auditLogToModel(auditLog: SelectAuditLog): AuditLogModel;
-    auditLogToModel(auditLog: SelectAuditLog | null): AuditLogModel | null;
-    auditLogToModel(auditLog: SelectAuditLog | null): AuditLogModel | null {
+    auditLogToModel(auditLog: SelectAuditLog): AuditLogModel {
         if (!auditLog) return null;
         return new AuditLogModel({
             level: auditLog.level,
@@ -38,9 +36,7 @@ export class MapperRepository {
         }, auditLog.id);
     }
 
-    contractToModel(contract: SelectContract): ContractModel;
-    contractToModel(contract: SelectContract | null): ContractModel | null;
-    contractToModel(contract: SelectContract | null): ContractModel | null {
+    contractToModel(contract: SelectContract): ContractModel {
         if (!contract) return null;
         return new ContractModel({
             userId: contract.userId,
@@ -60,9 +56,7 @@ export class MapperRepository {
         }, contract.id);
     }
 
-    customerToModel(customer: SelectCustomer): CustomerModel;
-    customerToModel(customer: SelectCustomer | null): CustomerModel | null;
-    customerToModel(customer: SelectCustomer | null): CustomerModel | null {
+    customerToModel(customer: SelectCustomer): CustomerModel {
         if (!customer) return null;
         return new CustomerModel({
             name: customer.name,
@@ -75,9 +69,7 @@ export class MapperRepository {
         }, customer.id);
     }
 
-    userToModel(user: SelectUser): UserModel;
-    userToModel(user: SelectUser | null): UserModel | null;
-    userToModel(user: SelectUser | null): UserModel | null {
+    userToModel(user: SelectUser): UserModel {
         if (!user) return null;
         return new UserModel({
             name: user.name,
@@ -90,9 +82,7 @@ export class MapperRepository {
         }, user.id);
     }
 
-    loginToCredentials(login: SelectLogin): LoginCredentials;
-    loginToCredentials(login: SelectLogin | null): LoginCredentials | null;
-    loginToCredentials(login: SelectLogin | null): LoginCredentials | null {
+    loginToCredentials(login: SelectLogin): LoginCredentials {
         if (!login) return null;
         return {
             user: this.userToModel(login),
@@ -101,9 +91,7 @@ export class MapperRepository {
         };
     }
 
-    permissionGroupToModel(group: SelectPermissionGroup): PermissionGroupModel;
-    permissionGroupToModel(group: SelectPermissionGroup | null): PermissionGroupModel | null;
-    permissionGroupToModel(group: SelectPermissionGroup | null): PermissionGroupModel | null {
+    permissionGroupToModel(group: SelectPermissionGroup): PermissionGroupModel {
         if (!group) return null;
         return new PermissionGroupModel({
             name: group.name,
@@ -115,9 +103,7 @@ export class MapperRepository {
         }, group.id);
     }
 
-    permissionToModel(permission: SelectPermission): PermissionModel;
-    permissionToModel(permission: SelectPermission | null): PermissionModel | null;
-    permissionToModel(permission: SelectPermission | null): PermissionModel | null {
+    permissionToModel(permission: SelectPermission): PermissionModel {
         if (!permission) return null;
         return new PermissionModel({
             name: permission.name,
