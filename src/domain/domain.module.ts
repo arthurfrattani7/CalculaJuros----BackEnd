@@ -1,9 +1,10 @@
 import { Global, Module } from '@nestjs/common';
+import { AuthDomain } from './services/auth.domain';
 
 @Global()
 @Module({
-  exports: [],
+  exports: [AuthDomain],
 
-  providers: [],
+  providers: [AuthDomain],
 })
 export class DomainModule {}

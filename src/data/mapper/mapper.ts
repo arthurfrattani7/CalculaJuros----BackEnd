@@ -3,10 +3,12 @@ import { AuditLogModel } from "data/entity/auditLogModel";
 import { ContractModel } from "data/entity/contractModel";
 import { CustomerModel } from "data/entity/customerModel";
 import { UserModel } from "data/entity/userModel";
+import { LoginCredentials } from "data/entity/loginCredentialsModel";
 import { SelectAuditLog } from "data/repositories/db/queries/select/selectAuditLogQuery";
 import { SelectContract } from "data/repositories/db/queries/select/selectContractQuery";
 import { SelectCustomer } from "data/repositories/db/queries/select/selectCustomerQuery";
 import { SelectUser } from "data/repositories/db/queries/select/selectUserQuery";
+import { SelectLogin } from "data/repositories/db/queries/select/selectLoginQuery";
 
 @Injectable()
 export class MapperRepository {
@@ -77,9 +79,21 @@ export class MapperRepository {
             name: user.name,
             email: user.email,
             password: user.password,
+            groupId: user.groupId,
             isActive: user.isActive,
             createdAt: user.createdAt,
             updatedAt: user.updatedAt,
         }, user.id);
+    }
+
+    loginToCredentials(login: SelectLogin): LoginCredentials;
+    loginToCredentials(login: SelectLogin | null): LoginCredentials | null;
+    loginToCredentials(login: SelectLogin | null): LoginCredentials | null {
+        if (!login) return null;
+        return {
+            user: this.userToModel(login),
+            groupName: login.group.name,
+            permissions: login.group.permissions.map((permission) => permission.name),
+        };
     }
 }
