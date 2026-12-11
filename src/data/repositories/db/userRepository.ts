@@ -2,6 +2,7 @@ import { Injectable } from "@nestjs/common";
 import { MapperRepository } from "data/mapper/mapper";
 import { PrismaService } from "data/providers/db/prismaService";
 import { UserModel } from "data/entity/userModel";
+import { UserRole } from "domain/enums/UserRole";
 import { SelectUserQuery } from "data/repositories/db/queries/select/selectUserQuery";
 
 @Injectable()
@@ -12,7 +13,10 @@ export class UserRepository {
   ) {}
 
   async getUserList(): Promise<UserModel[]> {
-    const users = await this.prisma.user.findMany({ select: SelectUserQuery });
+    const users = await this.prisma.user.findMany({
+      select: SelectUserQuery,
+      orderBy: { name: "asc" },
+    });
     return users.map((user) => this.mapper.userToModel(user));
   }
 
@@ -75,6 +79,17 @@ export class UserRepository {
       where: { id },
       data: {
         isActive: true,
+      },
+      select: SelectUserQuery,
+    });
+    return this.mapper.userToModel(updatedUser);
+  }
+
+  async changeUserRole(id: string, role: UserRole): Promise<UserModel> {
+    const updatedUser = await this.prisma.user.update({
+      where: { id },
+      data: {
+        role,
       },
       select: SelectUserQuery,
     });
