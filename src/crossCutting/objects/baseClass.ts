@@ -1,9 +1,5 @@
 import { ZodType } from 'zod';
 
-/**
- * Classe base: valida as props com o schema do zod e copia o resultado
- * (já com defaults e coerções aplicados) para a própria instância.
- */
 export class BaseClass<T = unknown> {
   constructor(props: T, schema: ZodType) {
     const result = schema.safeParse(props);

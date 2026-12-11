@@ -7,7 +7,6 @@ import { AuthThrottlerGuard } from './guards/authThrottler.guard';
 const authStrategy = process.env.AUTH_STRATEGY ?? 'jwt';
 
 @Module({
-  // Registre aqui os controllers.
   controllers: [],
 
   providers: [JwtStrategy, AuthThrottlerGuard],

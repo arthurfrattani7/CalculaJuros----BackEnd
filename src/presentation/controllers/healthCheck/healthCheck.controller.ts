@@ -12,13 +12,11 @@ export class HealthCheckController {
     private db: PrismaService,
   ) {}
 
-  // Liveness: só confirma que o processo responde.
   @Get('live')
   live() {
     return { status: 'ok' };
   }
 
-  // Readiness: só o banco.
   @Get('ready')
   @HealthCheck()
   ready() {
