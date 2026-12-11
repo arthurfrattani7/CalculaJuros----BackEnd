@@ -4,11 +4,15 @@ import { ContractModel } from "data/entity/contractModel";
 import { CustomerModel } from "data/entity/customerModel";
 import { UserModel } from "data/entity/userModel";
 import { LoginCredentials } from "data/entity/loginCredentialsModel";
+import { PermissionGroupModel } from "data/entity/permissionGroupModel";
+import { PermissionModel } from "data/entity/permissionModel";
 import { SelectAuditLog } from "data/repositories/db/queries/select/selectAuditLogQuery";
 import { SelectContract } from "data/repositories/db/queries/select/selectContractQuery";
 import { SelectCustomer } from "data/repositories/db/queries/select/selectCustomerQuery";
 import { SelectUser } from "data/repositories/db/queries/select/selectUserQuery";
 import { SelectLogin } from "data/repositories/db/queries/select/selectLoginQuery";
+import { SelectPermissionGroup } from "data/repositories/db/queries/select/selectPermissionGroupQuery";
+import { SelectPermission } from "data/repositories/db/queries/select/selectPermissionQuery";
 
 @Injectable()
 export class MapperRepository {
@@ -95,5 +99,31 @@ export class MapperRepository {
             groupName: login.group.name,
             permissions: login.group.permissions.map((permission) => permission.name),
         };
+    }
+
+    permissionGroupToModel(group: SelectPermissionGroup): PermissionGroupModel;
+    permissionGroupToModel(group: SelectPermissionGroup | null): PermissionGroupModel | null;
+    permissionGroupToModel(group: SelectPermissionGroup | null): PermissionGroupModel | null {
+        if (!group) return null;
+        return new PermissionGroupModel({
+            name: group.name,
+            description: group.description,
+            isDefault: group.isDefault,
+            permissions: group.permissions.map((permission) => permission.name),
+            createdAt: group.createdAt,
+            updatedAt: group.updatedAt,
+        }, group.id);
+    }
+
+    permissionToModel(permission: SelectPermission): PermissionModel;
+    permissionToModel(permission: SelectPermission | null): PermissionModel | null;
+    permissionToModel(permission: SelectPermission | null): PermissionModel | null {
+        if (!permission) return null;
+        return new PermissionModel({
+            name: permission.name,
+            description: permission.description,
+            createdAt: permission.createdAt,
+            updatedAt: permission.updatedAt,
+        }, permission.id);
     }
 }

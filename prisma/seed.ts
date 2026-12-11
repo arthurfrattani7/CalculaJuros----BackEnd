@@ -12,8 +12,8 @@ const permissions = [
 ];
 
 const groups = [
-  { name: 'Admin', description: 'Acesso ao sistema e controle de usuários', permissions: ['user.manage', 'customer.manage'] },
-  { name: 'Usuário', description: 'Controle sobre os clientes', permissions: ['customer.manage'] },
+  { name: 'Admin', description: 'Acesso ao sistema e controle de usuários', isDefault: false, permissions: ['user.manage', 'customer.manage'] },
+  { name: 'Usuário', description: 'Controle sobre os clientes', isDefault: true, permissions: ['customer.manage'] },
 ];
 
 async function main() {
@@ -36,8 +36,8 @@ async function main() {
 
     await prisma.permissionGroup.upsert({
       where: { name: group.name },
-      create: { name: group.name, description: group.description, permissions: { connect } },
-      update: { description: group.description, permissions: { set: connect } },
+      create: { name: group.name, description: group.description, isDefault: group.isDefault, permissions: { connect } },
+      update: { description: group.description, isDefault: group.isDefault, permissions: { set: connect } },
     });
   }
 

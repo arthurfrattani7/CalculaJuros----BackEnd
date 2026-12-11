@@ -19,6 +19,10 @@ export class AuthDomain {
     return await compare(password, credentials.user.password);
   }
 
+  async getPermissionsByUserId(userId: string): Promise<string[]> {
+    return await this.authRepository.getPermissionsByUserId(userId);
+  }
+
   async hashPassword(password: string): Promise<string> {
     return await hash(password, PASSWORD_HASH_ROUNDS);
   }

@@ -4,11 +4,14 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { JwtStrategy } from './passport/strategies/local.strategy';
 import { AuthThrottlerGuard } from './guards/authThrottler.guard';
 import { AuthController } from './controllers/auth/auth.controller';
+import { UserController } from './controllers/user/user.controller';
+import { PermissionGroupController } from './controllers/permissionGroup/permissionGroup.controller';
+import { PermissionController } from './controllers/permission/permission.controller';
 
 const authStrategy = process.env.AUTH_STRATEGY ?? 'jwt';
 
 @Module({
-  controllers: [AuthController],
+  controllers: [AuthController, UserController, PermissionGroupController, PermissionController],
 
   providers: [JwtStrategy, AuthThrottlerGuard],
 

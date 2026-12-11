@@ -41,6 +41,7 @@ model PermissionGroup {
   id          String   @id @default(uuid())
   name        String   @unique // Nome do grupo (ex.: Admin, Usuário)
   description String?
+  isDefault   Boolean  @default(false) // true = grupo atribuído a quem se cadastra
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
