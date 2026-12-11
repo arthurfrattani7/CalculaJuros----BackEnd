@@ -5,6 +5,7 @@ export const SelectUserQuery = {
   name: true,
   email: true,
   password: true,
+  groupId: true,
   isActive: true,
   createdAt: true,
   updatedAt: true,

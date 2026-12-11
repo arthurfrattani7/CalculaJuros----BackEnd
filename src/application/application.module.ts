@@ -1,9 +1,10 @@
 import { Global, Module } from '@nestjs/common';
+import { AuthApplication } from './applications/auth.application';
 
 @Global()
 @Module({
-  exports: [],
+  exports: [AuthApplication],
 
-  providers: [],
+  providers: [AuthApplication],
 })
 export class ApplicationModule {}

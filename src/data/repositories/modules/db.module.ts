@@ -5,12 +5,13 @@ import { UserRepository } from '../db/userRepository';
 import { CustomerRepository } from '../db/customerRepository';
 import { ContractRepository } from '../db/contractRepository';
 import { AuditLogRepository } from '../db/auditLogRepository';
+import { AuthRepository } from '../db/authRepository';
 
 @Global()
 @Module({
   imports: [MapperRepositoryModule],
 
-  providers: [PrismaService, UserRepository, CustomerRepository, ContractRepository, AuditLogRepository],
-  exports: [PrismaService, UserRepository, CustomerRepository, ContractRepository, AuditLogRepository],
+  providers: [PrismaService, UserRepository, CustomerRepository, ContractRepository, AuditLogRepository, AuthRepository],
+  exports: [PrismaService, UserRepository, CustomerRepository, ContractRepository, AuditLogRepository, AuthRepository],
 })
 export class DBModule {}

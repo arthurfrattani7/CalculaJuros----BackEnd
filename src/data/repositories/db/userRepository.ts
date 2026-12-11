@@ -38,6 +38,7 @@ export class UserRepository {
         name: user.name,
         email: user.email,
         password: user.password,
+        groupId: user.groupId,
         isActive: user.isActive,
       },
       select: SelectUserQuery,

@@ -19,9 +19,34 @@ model User {
   updatedAt DateTime @updatedAt
 
   // Ligações
+  groupId   String
+  group     PermissionGroup @relation(fields: [groupId], references: [id])
   customers Customer[]
   contracts Contract[]
   auditLogs AuditLog[]
+}
+
+model Permission {
+  id          String   @id @default(uuid())
+  name        String   @unique // Código da permissão (ex.: user.manage)
+  description String? // O que a permissão libera
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Ligações
+  groups PermissionGroup[]
+}
+
+model PermissionGroup {
+  id          String   @id @default(uuid())
+  name        String   @unique // Nome do grupo (ex.: Admin, Usuário)
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Ligações
+  permissions Permission[]
+  users       User[]
 }
 
 model Customer {
@@ -41,13 +66,13 @@ model Customer {
 
 model Contract {
   id              String   @id @default(uuid()) // Chave primária
-  principalAmount Float    // Valor base em R$
-  interestRate    Float    // Taxa em % (ex.: 2,5000)
-  ratePeriod      Int      // 1 = Mensal, 2 = Anual (enum na domain)
-  interestType    Int      // 1 = Simples, 2 = Composto (enum na domain)
-  termMonths      Int      // Prazo em meses
-  interestAmount  Float    // Juros calculado
-  totalAmount     Float    // Principal + juros
+  principalAmount Float // Valor base em R$
+  interestRate    Float // Taxa em % (ex.: 2,5000)
+  ratePeriod      Int // 1 = Mensal, 2 = Anual (enum na domain)
+  interestType    Int // 1 = Simples, 2 = Composto (enum na domain)
+  termMonths      Int // Prazo em meses
+  interestAmount  Float // Juros calculado
+  totalAmount     Float // Principal + juros
   startDate       DateTime @db.Date
   status          Int      @default(1) // 1 = Ativo, 2 = Quitado, 3 = Cancelado (enum na domain)
   notes           String?  @db.Text // Opcional
@@ -63,17 +88,17 @@ model Contract {
 
 model AuditLog {
   id        String   @id @default(uuid()) // Chave primária
-  level     Int?     // Opcional. Nível: 1 = Info, 2 = Warn, 3 = Error (enum na domain)
-  source    String?  // Origem no projeto (ex.: auth, contract, bradesco, btg)
-  action    Int      // 1 = Create, 2 = Update, 3 = Delete, 4 = Login, 5 = Request, 6 = Error (enum na domain)
+  level     Int? // Opcional. Nível: 1 = Info, 2 = Warn, 3 = Error (enum na domain)
+  source    String? // Origem no projeto (ex.: auth, contract, bradesco, btg)
+  action    Int // 1 = Create, 2 = Update, 3 = Delete, 4 = Login, 5 = Request, 6 = Error (enum na domain)
   message   String?  @db.Text // Descrição livre ou mensagem de erro
-  entity    String?  // Entidade afetada (ex.: Contract), vazio se não houver
-  entityId  String?  // Id do registro afetado
-  oldData   Json?    // Valores antes da alteração
-  newData   Json?    // Valores depois da alteração
-  metadata  Json?    // Dados extras (request, response, stack trace...)
-  ipAddress String?  // IP de origem
-  userAgent String?  // Navegador/cliente
+  entity    String? // Entidade afetada (ex.: Contract), vazio se não houver
+  entityId  String? // Id do registro afetado
+  oldData   Json? // Valores antes da alteração
+  newData   Json? // Valores depois da alteração
+  metadata  Json? // Dados extras (request, response, stack trace...)
+  ipAddress String? // IP de origem
+  userAgent String? // Navegador/cliente
   createdAt DateTime @default(now()) // Quando aconteceu
 
   // Ligações
