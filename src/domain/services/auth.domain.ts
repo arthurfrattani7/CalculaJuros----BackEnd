@@ -1,29 +1,25 @@
 import { Injectable } from "@nestjs/common";
 import { compare, hash } from "bcryptjs";
-import { LoginCredentials } from "data/entity/loginCredentialsModel";
-import { AuthRepository } from "data/repositories/db/authRepository";
+import { UserModel } from "data/entity/userModel";
+import { UserRepository } from "data/repositories/db/userRepository";
 
 const PASSWORD_HASH_ROUNDS = 10;
 
 @Injectable()
 export class AuthDomain {
-  constructor(private readonly authRepository: AuthRepository) {}
+  constructor(private readonly userRepository: UserRepository) {}
 
-  async getCredentialsByEmail(email: string): Promise<LoginCredentials | null> {
-    return await this.authRepository.getCredentialsByEmail(email);
+  async getUserByEmail(email: string): Promise<UserModel | null> {
+    return await this.userRepository.getUserByEmail(email);
   }
 
   async isPasswordCorrect(
     password: string,
-    credentials: LoginCredentials | null,
+    user: UserModel | null,
   ): Promise<boolean> {
-    if (!credentials) return false;
+    if (!user) return false;
 
-    return await compare(password, credentials.user.password);
-  }
-
-  async getPermissionsByUserId(userId: string): Promise<string[]> {
-    return await this.authRepository.getPermissionsByUserId(userId);
+    return await compare(password, user.password);
   }
 
   async hashPassword(password: string): Promise<string> {

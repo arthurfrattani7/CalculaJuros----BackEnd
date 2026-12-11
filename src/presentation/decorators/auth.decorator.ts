@@ -5,14 +5,15 @@ import {
   ApiForbiddenResponse,
   ApiUnauthorizedResponse,
 } from "@nestjs/swagger";
-import { PermissionsGuard } from "presentation/guards/permissions.guard";
+import { UserRole } from "domain/enums/UserRole";
+import { RolesGuard } from "presentation/guards/roles.guard";
 
-export function Auth(...permissions: string[]) {
+export function Auth(...roles: UserRole[]) {
   return applyDecorators(
-    SetMetadata("permissions", permissions),
-    UseGuards(AuthGuard(), PermissionsGuard),
+    SetMetadata("roles", roles),
+    UseGuards(AuthGuard(), RolesGuard),
     ApiBearerAuth(),
     ApiUnauthorizedResponse({ description: "Unauthorized" }),
-    ApiForbiddenResponse({ description: "Sem a permissão necessária" }),
+    ApiForbiddenResponse({ description: "Sem o perfil necessário" }),
   );
 }

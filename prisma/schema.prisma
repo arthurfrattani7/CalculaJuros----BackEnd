@@ -15,39 +15,14 @@ model User {
   email     String   @unique
   password  String
   isActive  Boolean  @default(true) // false = inativo
+  role      Int      @default(2) // 1 = Admin, 2 = Usuário
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   // Ligações
-  groupId   String
-  group     PermissionGroup @relation(fields: [groupId], references: [id])
   customers Customer[]
   contracts Contract[]
   auditLogs AuditLog[]
-}
-
-model Permission {
-  id          String   @id @default(uuid())
-  name        String   @unique // Código da permissão (ex.: user.manage)
-  description String? // O que a permissão libera
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  // Ligações
-  groups PermissionGroup[]
-}
-
-model PermissionGroup {
-  id          String   @id @default(uuid())
-  name        String   @unique // Nome do grupo (ex.: Admin, Usuário)
-  description String?
-  isDefault   Boolean  @default(false) // true = grupo atribuído a quem se cadastra
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  // Ligações
-  permissions Permission[]
-  users       User[]
 }
 
 model Customer {
