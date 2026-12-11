@@ -28,7 +28,12 @@ export class JwtStrategy extends PassportStrategy(Strategy, "jwt") {
       if (!user) throw new UnauthorizedException("Usuário não encontrado");
       if (!user.isActive) throw new UnauthorizedException("Usuário inativo");
 
-      return { id: user.id, name: user.name, email: user.email };
+      return {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      };
     } catch (error) {
       if (error instanceof ZodError) {
         const issueMessage = error.issues[0].message;

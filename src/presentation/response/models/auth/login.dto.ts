@@ -10,14 +10,8 @@ export class LoggedUserDto {
   @ApiProperty()
   email: string;
 
-  @ApiProperty({ description: "Nome do grupo de permissão." })
-  group: string;
-
-  @ApiProperty({
-    type: [String],
-    description: "Permissões do grupo (ex.: user.manage).",
-  })
-  permissions: string[];
+  @ApiProperty({ description: "Perfil do usuário: 1 = Admin, 2 = Usuário." })
+  role: number;
 }
 
 export class LoginResponseDto {

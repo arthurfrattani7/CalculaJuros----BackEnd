@@ -38,7 +38,7 @@ export class UserRepository {
         name: user.name,
         email: user.email,
         password: user.password,
-        groupId: user.groupId,
+        role: user.role,
         isActive: user.isActive,
       },
       select: SelectUserQuery,

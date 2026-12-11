@@ -5,9 +5,6 @@ import { UserRepository } from "../db/userRepository";
 import { CustomerRepository } from "../db/customerRepository";
 import { ContractRepository } from "../db/contractRepository";
 import { AuditLogRepository } from "../db/auditLogRepository";
-import { AuthRepository } from "../db/authRepository";
-import { PermissionGroupRepository } from "../db/permissionGroupRepository";
-import { PermissionRepository } from "../db/permissionRepository";
 
 @Global()
 @Module({
@@ -19,9 +16,6 @@ import { PermissionRepository } from "../db/permissionRepository";
     CustomerRepository,
     ContractRepository,
     AuditLogRepository,
-    AuthRepository,
-    PermissionGroupRepository,
-    PermissionRepository,
   ],
   exports: [
     PrismaService,
@@ -29,9 +23,6 @@ import { PermissionRepository } from "../db/permissionRepository";
     CustomerRepository,
     ContractRepository,
     AuditLogRepository,
-    AuthRepository,
-    PermissionGroupRepository,
-    PermissionRepository,
   ],
 })
 export class DBModule {}

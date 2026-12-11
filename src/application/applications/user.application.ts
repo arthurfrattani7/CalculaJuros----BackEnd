@@ -1,9 +1,6 @@
-import {
-  ConflictException,
-  Injectable,
-  InternalServerErrorException,
-} from "@nestjs/common";
+import { ConflictException, Injectable } from "@nestjs/common";
 import { UserModel } from "data/entity/userModel";
+import { UserRole } from "domain/enums/UserRole";
 import { AuthDomain } from "domain/services/auth.domain";
 import { UserDomain } from "domain/services/user.domain";
 import { RegisteredUserDto } from "presentation/response/models/user/registeredUser.dto";
@@ -25,13 +22,6 @@ export class UserApplication {
 
     if (existingUser) throw new ConflictException("E-mail já cadastrado");
 
-    const groupId = await this.userDomain.getDefaultGroupId();
-
-    if (!groupId)
-      throw new InternalServerErrorException(
-        "Nenhum grupo padrão de cadastro definido",
-      );
-
     const passwordHash = await this.authDomain.hashPassword(password);
 
     const user = await this.userDomain.createUser(
@@ -39,7 +29,7 @@ export class UserApplication {
         name,
         email,
         password: passwordHash,
-        groupId,
+        role: UserRole.USER,
         isActive: true,
       }),
     );
