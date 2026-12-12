@@ -41,7 +41,7 @@ export class CustomerApplication {
   async createCustomer(
     loggedUser: UserSimplify,
     name: string,
-    email: string,
+    email: string | null,
     phone: string,
   ): Promise<CustomerListItemDto> {
     const customer = await this.customerDomain.createCustomer(
@@ -61,7 +61,7 @@ export class CustomerApplication {
     loggedUser: UserSimplify,
     id: string,
     name: string,
-    email: string,
+    email: string | null,
     phone: string,
   ): Promise<CustomerListItemDto> {
     const customer = await this.findCustomer(loggedUser, id);

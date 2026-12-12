@@ -10,7 +10,6 @@ import {
 } from "@nestjs/common";
 import {
   ApiBadRequestResponse,
-  ApiConflictResponse,
   ApiCreatedResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
@@ -79,10 +78,9 @@ export class CustomerController extends BaseController {
   @ApiOperation({
     summary: "Cadastrar um cliente",
     description:
-      "Qualquer usuário logado. O cliente fica vinculado ao usuário que o cadastrou, nasce ativo e o e-mail precisa ser único.",
+      "Qualquer usuário logado. O cliente fica vinculado ao usuário que o cadastrou, nasce ativo.",
   })
   @ApiCreatedResponse({ type: CustomerListItemDto })
-  @ApiConflictResponse({ description: "E-mail já cadastrado." })
   @ApiBadRequestResponse({
     description: "Nome, e-mail ou telefone inválidos.",
   })
@@ -115,7 +113,6 @@ export class CustomerController extends BaseController {
     description:
       "Cliente não encontrado, ou pertence a outro usuário (usuário comum).",
   })
-  @ApiConflictResponse({ description: "E-mail já cadastrado." })
   @ApiBadRequestResponse({
     description: "Id, nome, e-mail ou telefone inválidos.",
   })
@@ -193,8 +190,13 @@ export class CustomerController extends BaseController {
       .string()
       .trim()
       .toLowerCase()
-      .email({ message: "Informe um e-mail válido" })
-      .max(191),
+      .max(191)
+      .optional()
+      .nullable()
+      .transform((value) => value || null)
+      .pipe(
+        z.string().email({ message: "Informe um e-mail válido" }).nullable(),
+      ),
     phone: z.string().trim().min(1, { message: "Informe o telefone" }).max(30),
   });
 }

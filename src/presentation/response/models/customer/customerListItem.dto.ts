@@ -7,8 +7,8 @@ export class CustomerListItemDto {
   @ApiProperty()
   name: string;
 
-  @ApiProperty()
-  email: string;
+  @ApiProperty({ nullable: true, type: String })
+  email: string | null;
 
   @ApiProperty()
   phone: string;
