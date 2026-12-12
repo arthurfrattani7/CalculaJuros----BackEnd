@@ -3,7 +3,7 @@ import { BaseModel } from "./baseModel";
 
 const shape = {
   name: z.string().min(1),
-  email: z.string().email(),
+  email: z.string().email().nullish(),
   phone: z.string().min(1),
   isActive: z.boolean().default(true),
   userId: z.string().uuid(),
@@ -13,7 +13,7 @@ const shape = {
 
 export class CustomerModel extends BaseModel {
   public readonly name: string;
-  public readonly email: string;
+  public readonly email?: string | null;
   public readonly phone: string;
   public readonly isActive: boolean;
   public readonly userId: string;
